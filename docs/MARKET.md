@@ -9,11 +9,12 @@
 ```yaml
 url: https://github.com/Garnerye/dsh-prompt-enhancer-plus
 name: Garnerye/dsh-prompt-enhancer-plus
-category: ui
+category: tools
 description:
   en: Adds an Enhance Prompt button to the left of the composer model picker that rewrites the draft using the original WorkBuddy prompt, streams the result into the input, and restores the original text with one click.
   zh: 在输入框模型选择器左侧增加增强提示词按钮，使用 WorkBuddy 原版提示词改写草稿，流式写入结果并支持一键恢复原文。
 icon: https://raw.githubusercontent.com/Garnerye/dsh-prompt-enhancer-plus/main/assets/icon-180.png
+tarball: https://github.com/Garnerye/dsh-prompt-enhancer-plus/releases/download/v1.0.14/dsh-prompt-enhancer-plus-1.0.14.tgz
 ```
 
 ## 合规核对清单
@@ -21,7 +22,7 @@ icon: https://raw.githubusercontent.com/Garnerye/dsh-prompt-enhancer-plus/main/a
 - [x] `package.json` 声明 `dsh.bundle.patch`（`./cordis.patch.yml`）与 `dsh.client`（`platform: web`）
 - [x] `engines.dsh` 为 `>=0.4.0-rc.1 <0.5.0-0`，覆盖当前运行版本 `0.4.0-rc.2`
 - [x] 本地化 `meta.title` / `meta.description` / `meta.detail` 使用纯文本，中英齐备，详情单图指向本地 `docs/preview.webp`
-- [x] `./icon` 与 `icon` 导出 `assets/icon-180.png`（180×180 PNG，6.3 KiB，小于 256 KiB）
+- [x] `./icon` 与 `icon` 导出 `assets/icon-180.png`（180×180 PNG，32.8 KiB，小于 256 KiB）
 - [x] `screenshots.json` 声明 2 张仓库内相对路径截图（1–8 张）
 - [x] GitHub 仓库已重命名为 `Garnerye/dsh-prompt-enhancer-plus`，并已添加 `dsh-plugin` topic
 - [x] 仓库创建于 2026-12-29，已满足 1 天年龄门槛（真实可安装与维护活跃由市场 CI 与维护者核验）
