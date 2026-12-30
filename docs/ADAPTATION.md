@@ -29,10 +29,11 @@
 
 | 项目 | 当前状态 | 需要确认/执行的动作 |
 | --- | --- | --- |
-| GitHub 仓库名 | 远端仍为 `Garnerye/dsh-prompt-enhancer`，本地目录仍为 `dsh-prompt-enhancer` | 是否在 GitHub 重命名为 `dsh-prompt-enhancer-plus` 并同步本地目录；若不改名，投稿 `url`、`name`、YAML 文件名与 `icon` 链接需改回旧仓库名 |
-| 仓库 topic | 未在本机设置 | 在 GitHub 仓库添加 `dsh-plugin` topic |
-| npm 发布 | 未发布 | 是否发布 `dsh-prompt-enhancer-plus`；发布后确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus`（新包 24 小时内需带明确版本号） |
-| GitHub Pages 演示地址 | 文档指向 `garnerye.github.io/dsh-prompt-enhancer-plus/demo/` | 若仓库不改名，需改回 `garnerye.github.io/dsh-prompt-enhancer/demo/` |
+| GitHub 仓库名 | [x] 已重命名为 `Garnerye/dsh-prompt-enhancer-plus`，本地目录同步为 `dsh-prompt-enhancer-plus`，git origin 已更新 | 投稿 `url`、`name`、YAML 文件名与 `icon` 链接均与新仓库一致 |
+| 仓库 topic | [x] 已添加 `dsh-plugin` topic | — |
+| npm 发布 | [ ] 未发布：本机 `npm whoami` 返回 `ENEEDAUTH`，需用户执行 `npm login` | 登录后执行 `npm publish --cache /tmp/npm-cache-pe`（或修复 `~/.npm` 缓存权限），确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus@1.0.14`（新包 24 小时内需带明确版本号） |
+| GitHub Pages 演示地址 | [x] 仓库已改名，Pages 地址同步切换为 `garnerye.github.io/dsh-prompt-enhancer-plus/demo/` | — |
+| 市场投稿 PR | [x] 已提交 <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28246>，仅含 1 个 YAML 文件 | 等待 CI 与维护者评审 |
 | LICENSE 版权署名 | [x] 已统一为 `Copyright (c) 2026 Garnerye` | 与 `package.json` 作者一致 |
 | 市场 CI 条件 | [x] 仓库创建于 2026-12-29，已满 1 天；`dsh-plugin` topic 已添加 | 投稿 PR 仅添加 `data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml` 一个文件，不手工编辑市场 README |
 | 内部标识是否一并加 plus | [x] 确认保持 `prompt-enhancer` | 避免既有配置迁移与热重载路由兼容风险 |

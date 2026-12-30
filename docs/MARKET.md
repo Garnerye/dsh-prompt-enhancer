@@ -4,7 +4,7 @@
 
 ## 投稿条目
 
-草稿位于 [`data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml`](../data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml)，投稿时复制到 `awesome-dsh-plugin` 仓库同名路径并提交 PR（一个 PR 只添加这一个文件；README 由脚本生成，不要手工编辑）。
+草稿位于 [`data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml`](../data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml)，已作为单个文件提交至市场 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28246>（README 由脚本生成，未手工编辑）。
 
 ```yaml
 url: https://github.com/Garnerye/dsh-prompt-enhancer-plus
@@ -31,4 +31,4 @@ icon: https://raw.githubusercontent.com/Garnerye/dsh-prompt-enhancer-plus/main/a
 
 1. [x] GitHub 仓库已重命名为 `dsh-prompt-enhancer-plus`，投稿 `url`、`name`、YAML 文件名、`icon` 链接与 GitHub Pages 演示地址均已与新仓库一致。
 2. [x] `dsh-plugin` topic 已添加。
-3. [ ] 本机 npm 未登录（`npm whoami` 返回 `ENEEDAUTH`），尚不能发布 `dsh-prompt-enhancer-plus`；登录并执行 `npm publish` 后需确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 内实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus@1.0.14`（新包 24 小时内需带明确版本号）。
+3. [ ] 本机 npm 未登录（`npm whoami` 返回 `ENEEDAUTH`），尚不能发布 `dsh-prompt-enhancer-plus`；登录并执行 `npm publish` 后需确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 内实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus@1.0.14`（新包 24 小时内需带明确版本号）。未发 npm 不影响收录，市场仍可按 GitHub 仓库安装。
