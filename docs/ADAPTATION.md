@@ -31,7 +31,7 @@
 | --- | --- | --- |
 | GitHub 仓库名 | [x] 已重命名为 `Garnerye/dsh-prompt-enhancer-plus`，本地目录同步为 `dsh-prompt-enhancer-plus`，git origin 已更新 | 投稿 `url`、`name`、YAML 文件名与 `icon` 链接均与新仓库一致 |
 | 仓库 topic | [x] 已添加 `dsh-plugin` topic | — |
-| npm 发布 | [ ] 未发布：本机 `npm whoami` 返回 `ENEEDAUTH`，需用户执行 `npm login` | 登录后执行 `npm publish --cache /tmp/npm-cache-pe`（或修复 `~/.npm` 缓存权限），确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus@1.0.14`（新包 24 小时内需带明确版本号） |
+| npm 发布 | [x] 确认不发布 npm | 改用 GitHub Release `v1.0.14` 预构建 `dsh-prompt-enhancer-plus-1.0.14.tgz`，投稿条目声明 `tarball:`；市场按 GitHub 仓库/Release 安装 |
 | GitHub Pages 演示地址 | [x] 仓库已改名，Pages 地址同步切换为 `garnerye.github.io/dsh-prompt-enhancer-plus/demo/` | — |
 | 市场投稿 PR | [x] 已提交 <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28246>，仅含 1 个 YAML 文件 | 等待 CI 与维护者评审 |
 | LICENSE 版权署名 | [x] 已统一为 `Copyright (c) 2026 Garnerye` | 与 `package.json` 作者一致 |

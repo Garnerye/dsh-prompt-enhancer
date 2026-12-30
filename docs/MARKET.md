@@ -25,10 +25,10 @@ icon: https://raw.githubusercontent.com/Garnerye/dsh-prompt-enhancer-plus/main/a
 - [x] `screenshots.json` 声明 2 张仓库内相对路径截图（1–8 张）
 - [x] GitHub 仓库已重命名为 `Garnerye/dsh-prompt-enhancer-plus`，并已添加 `dsh-plugin` topic
 - [x] 仓库创建于 2026-12-29，已满足 1 天年龄门槛（真实可安装与维护活跃由市场 CI 与维护者核验）
-- [ ] npm 发布或 GitHub Release tarball（可选；本机未登录 npm，需 `npm login` 后发布）
+- [x] 不发布 npm；已在 GitHub Release `v1.0.14` 附加预构建 `dsh-prompt-enhancer-plus-1.0.14.tgz`，并在投稿条目中声明 `tarball:`
 
 ## 已完成与后续事项
 
 1. [x] GitHub 仓库已重命名为 `dsh-prompt-enhancer-plus`，投稿 `url`、`name`、YAML 文件名、`icon` 链接与 GitHub Pages 演示地址均已与新仓库一致。
 2. [x] `dsh-plugin` topic 已添加。
-3. [ ] 本机 npm 未登录（`npm whoami` 返回 `ENEEDAUTH`），尚不能发布 `dsh-prompt-enhancer-plus`；登录并执行 `npm publish` 后需确认 `dist-tags.latest` 与 tarball 可下载，并在干净 profile 内实测 `dsh plugin --profile <name> add dsh-prompt-enhancer-plus@1.0.14`（新包 24 小时内需带明确版本号）。未发 npm 不影响收录，市场仍可按 GitHub 仓库安装。
+3. [x] 不发布 npm；改用 GitHub Release 预构建包（`tarball:` 指向固定 tag `v1.0.14`，避免 `latest/download/` 带版本号链接失效）。如需本地验证安装，可在干净 profile 执行 `dsh plugin --profile <name> add github:Garnerye/dsh-prompt-enhancer-plus`。
