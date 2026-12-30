@@ -2,7 +2,13 @@
 
 本文件记录 `dsh-prompt-enhancer-plus` 的版本变更（1.0.14 及更早版本发布时包名为 `dsh-prompt-enhancer-workbuddy`）。
 
-## 未发布 / 市场适配
+## 1.0.15 (2026-12-30)
+
+**构建与发布**
+
+- 新增 GitHub Actions 发布工作流 `.github/workflows/release.yml`：推送 `v<version>` tag 或手动指定 tag 时，自动校验版本、运行测试、`npm pack` 校验包内必需文件，并上传 `dsh-prompt-enhancer-plus-<version>.tgz` 到对应 GitHub Release，供 DSH 与插件市场直接安装。
+
+**市场适配**
 
 - 包名由 `dsh-prompt-enhancer-workbuddy` 更名为 `dsh-prompt-enhancer-plus`，同步更新 Cordis 补丁、Client 模块 id、插件设置表单 key、仓库地址与文档引用。
 - 按 DSH 插件展示规范与 awesome-dsh-plugin 贡献指南重整目录：新增 `assets/icon-180.png` 市场卡片图标、`screenshots.json` 截图声明、`docs/DETAIL.md` / `docs/DETAIL.zh.md` 单图详情，完整技术说明迁移至 `docs/GUIDE.md`，并提供 `data/plugins/` 投稿条目草稿。

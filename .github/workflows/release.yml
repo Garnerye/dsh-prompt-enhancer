@@ -1,0 +1,83 @@
+name: 打包并发布 DSH 插件
+
+# 推送 v<version> tag 或在 Actions 手动指定 tag 时，自动生成 DSH 可直接安装的 tarball
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布的版本 tag（需与 package.json 版本一致，如 v1.0.15）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node.js
+        uses: actions/setup-node@v4
+        with:
+          # 仓库未提交 lockfile，开启 npm 缓存会导致 setup-node 找不到缓存路径
+          node-version: 20
+
+      - name: 校验 tag 与 package.json 版本
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$RELEASE_TAG" != "v$VERSION" ]; then
+            echo "::error::发布 tag ($RELEASE_TAG) 与 package.json 版本 (v$VERSION) 不一致"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "发布版本: $RELEASE_TAG"
+
+      - name: 安装依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 运行单元测试
+        run: npm test
+
+      - name: 打包并校验 tarball
+        run: |
+          npm pack
+          TARBALL="dsh-prompt-enhancer-plus-${VERSION}.tgz"
+          test -f "$TARBALL" || { echo "::error::未生成 $TARBALL"; exit 1; }
+          # 确认 DSH 加载 bundle 与显示元数据所需的必需文件均已入包
+          for file in package.json index.js client.js cordis.patch.yml locale/en.json locale/zh.json assets/icon-180.png docs/DETAIL.md; do
+            tar -tzf "$TARBALL" | grep -qx "package/$file" || {
+              echo "::error::安装包缺少必需文件: $file"
+              exit 1
+            }
+          done
+          echo "TARBALL=$TARBALL" >> "$GITHUB_ENV"
+          echo "安装包: $TARBALL"
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-prompt-enhancer-plus-tarball
+          path: ${{ env.TARBALL }}
+          if-no-files-found: error
+
+      - name: 创建或更新 GitHub Release
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$TARBALL" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$TARBALL" --title "$RELEASE_TAG" --generate-notes
+          fi
+          echo "DSH 安装命令: dsh plugin --profile desktop add https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${TARBALL}"

@@ -1,8 +1,8 @@
 # dsh-prompt-enhancer-plus
 
-DeepSeek Harness（DSH）提示词增强插件：在对话输入框**模型选择器左侧**添加一个仅图标的「✦ 增强提示词」按钮，使用 WorkBuddy 5.11.3 原版提示词改写当前草稿，结果流式写回输入框，并支持一键恢复原文。
+DeepSeek Harness（DSH）提示词增强插件：在对话输入框**模型选择器左侧**添加一个仅图标的「✦」按钮，使用 WorkBuddy 5.11.3 原版提示词改写当前草稿，结果流式写回输入框，并支持一键恢复原文。
 
-- 当前版本：`1.0.14`
+- 当前版本：`1.0.15`
 - 适用宿主：`engines.dsh: >=0.4.0-rc.1 <0.5.0-0`（已在 DSH `0.4.0-rc.2` 验证）
 - 许可证：[MIT](LICENSE)
 
@@ -73,11 +73,11 @@ DeepSeek Harness（DSH）提示词增强插件：在对话输入框**模型选�
 
 ## 安装与运行
 
-本插件**不发布到 npm**，通过 GitHub Release 预构建包或 GitHub 仓库安装。以下命令以 `desktop` profile 为例，可替换为实际 profile 名称：
+本插件**不发布到 npm**，通过 GitHub Release 预构建包或 GitHub 仓库安装。Release 安装包由 GitHub Actions 在推送版本 tag 时自动生成（详见[自动打包发布](#自动打包发布)）。以下命令以 `desktop` profile 为例，可替换为实际 profile 名称：
 
 ```sh
 # 方式一：安装 GitHub Release 上的预构建包（推荐，无需从源码构建）
-dsh plugin --profile desktop add https://github.com/Garnerye/dsh-prompt-enhancer-plus/releases/download/v1.0.14/dsh-prompt-enhancer-plus-1.0.14.tgz
+ dsh plugin --profile desktop add https://github.com/Garnerye/dsh-prompt-enhancer-plus/releases/download/v1.0.15/dsh-prompt-enhancer-plus-1.0.15.tgz
 
 # 方式二：从 GitHub 仓库安装
 dsh plugin --profile desktop add github:Garnerye/dsh-prompt-enhancer-plus
@@ -87,6 +87,15 @@ dsh plugin --profile desktop add /path/to/dsh-prompt-enhancer-plus
 ```
 
 也可以在 DSH 界面「设置 → 插件 → 添加插件」中选择本地目录安装。安装后在「设置 → 插件」中确认「增强提示词按钮 Plus」已启用，即可在对话输入框看到 ✦ 按钮；按需前往其设置页配置增强模型。
+
+## 自动打包发布
+
+仓库通过 [release.yml](.github/workflows/release.yml) 自动生成可直接安装的 Release 包：
+
+- **触发方式**：推送 `v<version>` tag（如 `v1.0.15`），或在 GitHub Actions 中手动运行「打包并发布 DSH 插件」并填写同名 tag。
+- **发布流程**：校验 tag 与 `package.json` 版本一致 → `npm install` → `npm test` → `npm pack` → 校验包内必需文件 → 上传 `dsh-prompt-enhancer-plus-<version>.tgz` 到对应 GitHub Release（同时提供 Actions Artifact 下载）。
+- **发版步骤**：先同步更新 `package.json`、`README.md`、`CHANGELOG.md` 及 `data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml` 中的版本号，再创建并推送同名 tag；版本不一致时工作流会失败，避免产出错版安装包。
+- **安装地址**：固定为 `https://github.com/Garnerye/dsh-prompt-enhancer-plus/releases/download/v<version>/dsh-prompt-enhancer-plus-<version>.tgz`，可直接用于 `dsh plugin add` 与插件市场 `tarball:` 字段。
 
 ## 配置说明
 
@@ -147,7 +156,7 @@ dsh plugin --profile desktop remove dsh-prompt-enhancer-plus
 - [package.json](package.json) 声明 `dsh.bundle.patch`（`./cordis.patch.yml`）、`dsh.client`（`platform: web`）与 `engines.dsh`，`exports` 暴露 `.`、`./client`、`./locale/*.json`、`./package.json` 与 `./icon`；`files` 已包含补丁、本地化、详情文档、图标与运行时文件。
 - [locale/en.json](locale/en.json) 与 [locale/zh.json](locale/zh.json) 提供纯文本 `meta.title` / `meta.description` / `meta.detail`，详情文档均为单图并指向仓库内 `docs/preview.webp`。
 - [assets/icon-180.png](assets/icon-180.png) 为 180×180 PNG（约 32.8 KiB，小于 256 KiB），同时用于 Host 图标导出与市场卡片图标；[screenshots.json](screenshots.json) 声明 2 张仓库内相对路径截图。
-- 投稿条目位于 [data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml](data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml)，`category: tools`，`tarball` 指向固定 Release tag `v1.0.14`；市场 README 由脚本生成，投稿 PR 只添加/修改该 YAML 文件，勿手工编辑市场 README。
+ - 投稿条目位于 [data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml](data/plugins/Garnerye__dsh-prompt-enhancer-plus.yml)，`category: tools`，`tarball` 指向固定 Release tag `v1.0.15`；市场 README 由脚本生成，投稿 PR 只添加/修改该 YAML 文件，勿手工编辑市场 README。
 
 ## 从旧版迁移
 
