@@ -1,7 +1,7 @@
 {
-  "name": "dsh-prompt-enhancer-workbuddy",
+  "name": "dsh-prompt-enhancer-plus",
   "version": "1.0.14",
-  "description": "在输入框模型选择器左侧增加增强提示词按钮，使用 WorkBuddy 原版提示词与交互逻辑，一键改写草稿并支持恢复原文。",
+  "description": "在输入框模型选择器左侧增加增强提示词按钮，使用 WorkBuddy 原版提示词与交互逻辑改写草稿，支持流式写入与一键恢复原文。",
   "type": "module",
   "scripts": {
     "test": "node --test"
@@ -14,18 +14,21 @@
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
-    "./icon": "./icon.svg"
+    "./icon": "./assets/icon-180.png"
   },
   "files": [
     "index.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
+    "assets",
     "docs",
-    "icon.svg",
+    "screenshots.json",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "icon": "assets/icon-180.png",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -44,16 +47,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jyz48prsbr-netizen/dsh-prompt-enhancer.git"
+    "url": "git+https://github.com/Garnerye/dsh-prompt-enhancer-plus.git"
   },
-  "homepage": "https://github.com/jyz48prsbr-netizen/dsh-prompt-enhancer#readme",
+  "homepage": "https://github.com/Garnerye/dsh-prompt-enhancer-plus#readme",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness"
   ],
   "author": "Garnerye",
   "bugs": {
-    "url": "https://github.com/jyz48prsbr-netizen/dsh-prompt-enhancer/issues"
+    "url": "https://github.com/Garnerye/dsh-prompt-enhancer-plus/issues"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"

@@ -1,6 +1,12 @@
 # 更新记录 / Changelog
 
-本文件记录 `dsh-prompt-enhancer-workbuddy` 的版本变更。
+本文件记录 `dsh-prompt-enhancer-plus` 的版本变更（1.0.14 及更早版本发布时包名为 `dsh-prompt-enhancer-workbuddy`）。
+
+## 未发布 / 市场适配
+
+- 包名由 `dsh-prompt-enhancer-workbuddy` 更名为 `dsh-prompt-enhancer-plus`，同步更新 Cordis 补丁、Client 模块 id、插件设置表单 key、仓库地址与文档引用。
+- 按 DSH 插件展示规范与 awesome-dsh-plugin 贡献指南重整目录：新增 `assets/icon-180.png` 市场卡片图标、`screenshots.json` 截图声明、`docs/DETAIL.md` / `docs/DETAIL.zh.md` 单图详情，完整技术说明迁移至 `docs/GUIDE.md`，并提供 `data/plugins/` 投稿条目草稿。
+- 内部兼容标识不变：插件行 id `prompt-enhancer`、设置命名空间 `prompt-enhancer`、输入框槽位 id `prompt-enhancer`、同源接口 `/api/prompt-enhancer/v2` 均保持原值，避免既有配置与热重载路由失效。
 
 ## 1.0.14 (2026-12-30)
 
@@ -58,7 +64,7 @@
 
 **增强**
 
-- 输入框按钮交互反馈重做（对照设计稿核对，见 `docs/design/before-after.webp`）：
+- 输入框按钮交互反馈重做（对照设计稿核对，见 `docs/preview.webp`）：
   - 按钮只保留图标、去掉文案与胶囊边界，四态均为 26×26（宽度恒定，切换不抖动）；状态靠图标形态、动效、颜色与 `aria-label` / `title` 传达
   - 悬停：圆形底色 + 星芒呼吸 + 环绕发光粒子 + 星尘闪烁 + 流光（未悬停时动画暂停，淡入 180ms）
   - 按压：缩放 0.86 + 涟漪环 + 4 颗四角星点（pointerdown 即触发，键盘激活同样触发）

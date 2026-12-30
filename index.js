@@ -1,4 +1,4 @@
-// dsh-prompt-enhancer — WorkBuddy enhance-prompt, integrated.
+// dsh-prompt-enhancer-plus — WorkBuddy enhance-prompt, integrated.
 // Prompts Ur/Wr: verbatim from WorkBuddy 5.11.3 server.js (unchanged).
 // Everything else (host architecture, composer button, state machine) follows
 // the two proven DSH implementations (dsh-prompt-enhance + dsh-prompt-forge),

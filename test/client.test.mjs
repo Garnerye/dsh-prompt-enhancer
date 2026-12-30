@@ -85,7 +85,7 @@ async function mountSettings(value, mutate = async () => true) {
     slots: {
       inject(name, callback) { return callback() },
       register(meta, registered) {
-        if (meta.name === 'plugins.bundle.config' && meta.key === 'dsh-prompt-enhancer-workbuddy') component = registered
+        if (meta.name === 'plugins.bundle.config' && meta.key === 'dsh-prompt-enhancer-plus') component = registered
         return () => {}
       },
     },

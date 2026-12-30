@@ -1,4 +1,4 @@
-// dsh-prompt-enhancer — browser half.
+// dsh-prompt-enhancer-plus — browser half.
 // Mirrors WorkBuddy's enhance-prompt control: idle -> running -> done(revert)
 // with cancel, content-drift guard, and a one-click restore of the original.
 // Sits in conversation.input.right (renders immediately before the model picker),
@@ -11,7 +11,7 @@
 //   success：绿色勾选 + 脉冲（1.5s 内不响应点击）→ revert：居中撤回箭头
 //   强化结果通过 SSE 流式写回输入框；取消保留部分结果可撤回；手动编辑立即停写
 window.__ModuleLoader__.load({
-  id: 'dsh-prompt-enhancer-workbuddy',
+  id: 'dsh-prompt-enhancer-plus',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
     const OPTIONS_API = API + '/options'
     const SLOT = 'conversation.input.right'
     const SETTINGS_SLOT = 'plugins.bundle.config'
-    const SETTINGS_KEY = 'dsh-prompt-enhancer-workbuddy'
+    const SETTINGS_KEY = 'dsh-prompt-enhancer-plus'
     const SETTINGS_NS = 'prompt-enhancer'
 
     const DICT = {

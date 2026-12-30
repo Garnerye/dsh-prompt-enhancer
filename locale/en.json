@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Prompt Enhancer Button",
-    "description": "Adds an Enhance Prompt button to the left of the model picker. Choose a dedicated model and thinking level from runtime options or follow the current window model, then rewrite the draft with one-click restore.",
+    "title": "Prompt Enhancer Plus",
+    "description": "Adds an Enhance Prompt button to the left of the composer model picker. Rewrites the current draft using the original WorkBuddy prompt, streams the result into the input, and restores the original text with one click. Under Settings > Plugins > Prompt Enhancer Plus, choose a dedicated model and thinking level from runtime options or follow the current window model. Each click uses one model request.",
     "detail": "docs/DETAIL.md"
   }
 }
