@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dsh-prompt-enhancer-plus 1.0.9 · 交互效果演示</title>
+<title>dsh-prompt-enhancer-plus 1.0.15 · 交互效果演示</title>
 <style>
-  /* ===== DSH 0.4.0-rc.1 主题 token（从运行实例读取的计算值） ===== */
+  /* ===== DSH 0.4.0-rc.2 主题 token（从运行实例读取的计算值） ===== */
   body {
     --dsw-alias-interactive-bg-hover: #2631480f;
     --dsw-alias-interactive-bg-active: #2631481a;
@@ -16,13 +16,20 @@
     --dsw-alias-tooltip-bg: #2c2c2e;
     --dsw-alias-toast-bg: #353638;
     --dsw-alias-label-primary: #0f1115;
+    --dsw-alias-label-secondary: #6b7280;
     --dsw-alias-label-primary-dimmed: #151517;
     --dsw-alias-label-primary-inverted: #fff;
+    --dsw-alias-label-primary-foreground: #fff;
     --dsw-alias-border-l1: #0000000a;
     --dsw-alias-border-l2: #0000001a;
     --dsw-alias-bg-layer-1: #ffffff;
     --dsw-alias-bg-layer-2: #ffffff;
+    --dsw-alias-bg-base: #ffffff;
+    --dsw-alias-card-fill: #f7f8fa;
     --dsw-alias-brand-primary: #0f1115;
+    --dsw-alias-button-primary-fill: #0f1115;
+    --dsw-alias-button-primary-hover: #2b2f36;
+    --dsw-elevation-soft: 0 1px 2px rgba(0, 0, 0, .04);
     --page-bg: #f3f4f6;
     --page-panel: #ffffff;
     --page-muted: #6b7280;
@@ -42,13 +49,20 @@
     --dsw-alias-tooltip-bg: #43454a;
     --dsw-alias-toast-bg: #43454a;
     --dsw-alias-label-primary: #f9fafb;
+    --dsw-alias-label-secondary: #9ca3af;
     --dsw-alias-label-primary-dimmed: #e5e7eb;
     --dsw-alias-label-primary-inverted: #353638;
+    --dsw-alias-label-primary-foreground: #18181a;
     --dsw-alias-border-l1: #ffffff0f;
     --dsw-alias-border-l2: #ffffff1f;
     --dsw-alias-bg-layer-1: #232324;
     --dsw-alias-bg-layer-2: #2c2c2e;
+    --dsw-alias-bg-base: #232324;
+    --dsw-alias-card-fill: #2a2b2e;
     --dsw-alias-brand-primary: #f9fafb;
+    --dsw-alias-button-primary-fill: #f9fafb;
+    --dsw-alias-button-primary-hover: #e5e7eb;
+    --dsw-elevation-soft: 0 1px 2px rgba(0, 0, 0, .18);
     --page-bg: #18181a;
     --page-panel: #202022;
     --page-muted: #9ca3af;
@@ -74,7 +88,7 @@
   .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
   .page-head h1 { margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: .01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 18%, transparent); color: var(--dsw-alias-state-warn-primary); border: 1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary) 45%, transparent); }
-  .page-head p { margin: 0; font-size: 13px; color: var(--page-muted); max-width: 620px; }
+  .page-head p { margin: 0; font-size: 13px; color: var(--page-muted); max-width: 680px; }
   .controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .seg { display: inline-flex; background: var(--chip-bg); border-radius: 10px; padding: 3px; gap: 2px; }
   .seg button { border: 0; background: transparent; color: var(--page-muted); font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 8px; cursor: pointer; }
@@ -85,10 +99,11 @@
   .panel { background: var(--page-panel); border: 1px solid var(--page-border); border-radius: 16px; padding: 20px 22px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
   .panel h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
   .panel .sub { margin: 0 0 16px; font-size: 12.5px; color: var(--page-muted); }
-  .panel .sub code, .notes code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--chip-bg); border-radius: 5px; padding: 1px 5px; }
+  .panel .sub code, .notes code, .route-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--chip-bg); border-radius: 5px; padding: 1px 5px; }
 
-  /* ===== 模拟 DSH composer ===== */
+  /* ===== 模拟 DSH composer（1.0.13 新增边框光效与成功双圈脉冲环） ===== */
   .composer { background: var(--composer-bg); border: 1px solid var(--composer-border); border-radius: 18px; padding: 14px 14px 10px; transition: border-color .16s ease, box-shadow .16s ease; }
+  .composer > * { position: relative; z-index: 1; }
   .composer:focus-within { border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, var(--composer-border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent); }
   .draft { min-height: 62px; max-height: 180px; overflow: auto; outline: none; font-size: 14px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; padding: 2px 2px 8px; }
   .draft:empty::before { content: attr(data-placeholder); color: var(--placeholder); pointer-events: none; }
@@ -102,6 +117,9 @@
   .send { width: 32px; height: 32px; border-radius: 999px; border: 0; background: var(--send-bg); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: .95; }
   .send:hover { filter: brightness(1.06); }
   .hint-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--page-muted); }
+  .route-box { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--dsw-alias-card-fill); border: 1px solid var(--page-border); font-size: 12px; color: var(--page-muted); }
+  .route-box code { color: var(--dsw-alias-label-primary); }
+  .route-box .route-tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent); color: var(--dsw-alias-label-primary); }
 
   /* ===== 与插件 client.js 完全一致的交互样式（dsh-pe-*） ===== */
   @keyframes dsh-pe-orbit { to { transform: rotate(360deg); } }
@@ -113,6 +131,9 @@
   @keyframes dsh-pe-pulse { 0% { transform: scale(.8); opacity: .55; } 100% { transform: scale(2.1); opacity: 0; } }
   @keyframes dsh-pe-breathe { 0%, 100% { transform: scale(.86); opacity: .65; } 50% { transform: scale(1.06); opacity: 1; } }
   @keyframes dsh-pe-notice-in { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes dsh-pe-composer-glow { 0%, 100% { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--pe-accent) 16%, transparent); } 50% { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--pe-accent) 42%, transparent), 0 0 16px color-mix(in srgb, var(--pe-accent) 24%, transparent); } }
+  @keyframes dsh-pe-composer-success { 0% { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 55%, transparent), 0 0 18px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 30%, transparent); } 55% { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 34%, transparent), 0 0 12px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 16%, transparent); } 100% { box-shadow: var(--dsw-elevation-soft, none); } }
+  @keyframes dsh-pe-composer-ring { 0% { opacity: .85; transform: scale(.985); } 70% { opacity: .28; } 100% { opacity: 0; transform: scale(1.035); } }
   .dsh-pe-root { --pe-accent: #b8862b; position: relative; display: inline-flex; align-items: center; }
   body[data-ds-dark-theme] .dsh-pe-root { --pe-accent: #e8c56a; }
   .dsh-pe-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; height: 26px; min-width: 26px; padding: 0 4px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12px; line-height: 1; cursor: pointer; opacity: .78; overflow: visible; transition: background-color .16s ease, opacity .16s ease, transform .12s ease; -webkit-tap-highlight-color: transparent; }
@@ -129,27 +150,33 @@
   .dsh-pe-core { transform-origin: 12px 12px; transform-box: view-box; animation: dsh-pe-breathe 1.2s ease-in-out infinite; }
   .dsh-pe-dust { fill: var(--pe-accent); opacity: 0; transform-origin: 0 0; animation: dsh-pe-twinkle 1.8s ease-in-out infinite; }
   .dsh-pe-sheen { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
-  /* idle / hover：悬停时星芒呼吸 + 环绕发光粒子 + 星尘闪烁 + 流光扫过（未悬停时暂停，避免空转） */
+  /* idle / hover：悬停或键盘聚焦时星芒呼吸 + 环绕发光粒子 + 星尘闪烁 + 流光（未激活时暂停） */
   .dsh-pe-aura { position: absolute; inset: 1px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
-  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-aura, .dsh-pe-btn.force-hover .dsh-pe-aura { opacity: 1; }
+  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-aura, .dsh-pe-btn[data-state="idle"]:focus-visible .dsh-pe-aura, .dsh-pe-btn.force-hover .dsh-pe-aura { opacity: 1; }
   .dsh-pe-hover-orbit { transform-origin: 12px 12px; transform-box: view-box; animation: dsh-pe-orbit 2.4s linear infinite; animation-play-state: paused; }
   .dsh-pe-hover-particle { fill: var(--pe-accent); filter: drop-shadow(0 0 1.2px var(--pe-accent)) drop-shadow(0 0 3px color-mix(in srgb, var(--pe-accent) 50%, transparent)); }
   .dsh-pe-hover-dust { fill: var(--pe-accent); transform-origin: 0 0; animation: dsh-pe-twinkle 1.8s ease-in-out infinite; animation-play-state: paused; }
   .dsh-pe-aura .dsh-pe-sheen::after { animation-play-state: paused; }
-  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-hover-orbit, .dsh-pe-btn.force-hover .dsh-pe-hover-orbit,
-  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-hover-dust, .dsh-pe-btn.force-hover .dsh-pe-hover-dust,
-  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-sheen::after, .dsh-pe-btn.force-hover .dsh-pe-sheen::after { animation-play-state: running; }
+  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-hover-orbit, .dsh-pe-btn[data-state="idle"]:focus-visible .dsh-pe-hover-orbit, .dsh-pe-btn.force-hover .dsh-pe-hover-orbit,
+  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-hover-dust, .dsh-pe-btn[data-state="idle"]:focus-visible .dsh-pe-hover-dust, .dsh-pe-btn.force-hover .dsh-pe-hover-dust,
+  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-sheen::after, .dsh-pe-btn[data-state="idle"]:focus-visible .dsh-pe-sheen::after, .dsh-pe-btn.force-hover .dsh-pe-sheen::after { animation-play-state: running; }
   .dsh-pe-idle-core { display: inline-flex; }
-  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-idle-core, .dsh-pe-btn.force-hover .dsh-pe-idle-core { animation: dsh-pe-breathe 1.4s ease-in-out infinite; }
+  .dsh-pe-btn[data-state="idle"]:hover .dsh-pe-idle-core, .dsh-pe-btn[data-state="idle"]:focus-visible .dsh-pe-idle-core, .dsh-pe-btn.force-hover .dsh-pe-idle-core { animation: dsh-pe-breathe 1.4s ease-in-out infinite; }
   .dsh-pe-sheen::after { content: ''; position: absolute; top: -35%; bottom: -35%; left: 0; width: 26%; background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--pe-accent) 40%, transparent) 50%, transparent); filter: blur(1px); opacity: 0; animation: dsh-pe-sheen 1.25s ease-in-out infinite; }
   .dsh-pe-pop { animation: dsh-pe-pop .42s cubic-bezier(.2, 1.5, .4, 1); transform-origin: center; }
   .dsh-pe-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .dsh-pe-ripple { position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid var(--pe-accent); animation: dsh-pe-ripple .42s ease-out forwards; }
   .dsh-pe-spark { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; background: var(--pe-accent); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: dsh-pe-spark .46s ease-out forwards; }
   .dsh-pe-pulse { position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid var(--dsw-alias-state-success-primary, #22c55e); animation: dsh-pe-pulse .7s ease-out forwards; }
+  /* 对话框边框效果：沿用宿主 elevation 阴影与圆角，避免覆盖宿主既有描边 */
+  .dsh-pe-composer-glow, .dsh-pe-composer-success { --pe-accent: #b8862b; position: relative; }
+  body[data-ds-dark-theme] .dsh-pe-composer-glow, body[data-ds-dark-theme] .dsh-pe-composer-success { --pe-accent: #e8c56a; }
+  .dsh-pe-composer-glow { --dsw-elevation-stroke-color: color-mix(in srgb, var(--pe-accent) 55%, var(--dsw-alias-border-l2, transparent)); animation: dsh-pe-composer-glow 1.6s ease-in-out infinite; }
+  .dsh-pe-composer-success { --dsw-elevation-stroke-color: var(--dsw-alias-state-success-primary, #22c55e); border-color: var(--dsw-alias-state-success-primary, #22c55e); animation: dsh-pe-composer-success 1.4s ease-out forwards; }
+  .dsh-pe-composer-ring { position: absolute; inset: -1px; z-index: 0; border-radius: inherit; border: 1.5px solid var(--dsw-alias-state-success-primary, #22c55e); opacity: 0; pointer-events: none; transform-origin: center; animation: dsh-pe-composer-ring .95s cubic-bezier(.22, .61, .36, 1) forwards; }
+  .dsh-pe-composer-ring--delay { animation-delay: .14s; }
   .dsh-pe-notice { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: 260px; padding: 5px 10px; border-radius: 8px; background: var(--dsw-alias-tooltip-bg, var(--dsw-alias-toast-bg, #2c2c2e)); color: #fff; font-size: 12px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); pointer-events: none; animation: dsh-pe-notice-in .18s ease-out; }
-  .dsh-pe-notice[data-tone="error"] { border-left: 3px solid var(--dsw-alias-state-error-primary, #ec1313); }
-  .dsh-pe-notice[data-tone="error"] { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; width: max-content; max-width: 300px; }
+  .dsh-pe-notice[data-tone="error"] { border-left: 3px solid var(--dsw-alias-state-error-primary, #ec1313); white-space: normal; overflow-wrap: anywhere; text-overflow: clip; width: max-content; max-width: 300px; }
   .dsh-pe-notice[data-tone="success"] { border-left: 3px solid var(--dsw-alias-state-success-primary, #22c55e); }
   .dsh-pe-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   /* 流式写入时跟随文本尾部的光标 */
@@ -158,6 +185,8 @@
   /* 静态状态一览里冻结动画，停在一个有代表性的帧 */
   .is-frozen .dsh-pe-ripple, .is-frozen .dsh-pe-spark { animation-play-state: paused; animation-delay: -.14s; }
   .is-frozen .dsh-pe-pulse { animation-play-state: paused; animation-delay: -.2s; }
+  .is-frozen .dsh-pe-composer-ring { animation-play-state: paused; animation-delay: -.28s; }
+  .is-frozen .dsh-pe-composer-ring--delay { animation-delay: -.42s; }
   .dsh-pe-btn.force-hover { opacity: 1; background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, .14)); }
   .gallery .dsh-pe-btn { pointer-events: none; }
 
@@ -165,15 +194,74 @@
   @media (prefers-reduced-motion: reduce) {
     .dsh-pe-btn { transition: none; }
     .dsh-pe-btn:active { transform: none; }
-    .dsh-pe-orbit, .dsh-pe-core, .dsh-pe-dust, .dsh-pe-sheen::after, .dsh-pe-pop, .dsh-pe-ripple, .dsh-pe-spark, .dsh-pe-pulse, .dsh-pe-notice, .dsh-pe-idle-core, .dsh-pe-hover-orbit, .dsh-pe-hover-dust { animation: none !important; }
+    .dsh-pe-orbit, .dsh-pe-core, .dsh-pe-dust, .dsh-pe-sheen::after, .dsh-pe-pop, .dsh-pe-ripple, .dsh-pe-spark, .dsh-pe-pulse, .dsh-pe-notice, .dsh-pe-idle-core, .dsh-pe-hover-orbit, .dsh-pe-hover-dust, .dsh-pe-composer-glow, .dsh-pe-composer-success, .dsh-pe-composer-ring { animation: none !important; }
     .dsh-pe-dust, .dsh-pe-sheen, .dsh-pe-aura { display: none; }
-    .dsh-pe-ripple, .dsh-pe-spark, .dsh-pe-pulse { opacity: 0; }
+    .dsh-pe-ripple, .dsh-pe-spark, .dsh-pe-pulse, .dsh-pe-composer-ring { opacity: 0; }
+    .dsh-pe-composer-glow { --dsw-elevation-stroke-color: color-mix(in srgb, var(--pe-accent) 55%, var(--dsw-alias-border-l2, transparent)); }
+    .dsh-pe-composer-success { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 40%, transparent); }
   }
   html.reduce-motion .dsh-pe-btn { transition: none; }
   html.reduce-motion .dsh-pe-btn:active { transform: none; }
-  html.reduce-motion .dsh-pe-orbit, html.reduce-motion .dsh-pe-core, html.reduce-motion .dsh-pe-dust, html.reduce-motion .dsh-pe-sheen::after, html.reduce-motion .dsh-pe-pop, html.reduce-motion .dsh-pe-ripple, html.reduce-motion .dsh-pe-spark, html.reduce-motion .dsh-pe-pulse, html.reduce-motion .dsh-pe-notice, html.reduce-motion .dsh-pe-idle-core, html.reduce-motion .dsh-pe-hover-orbit, html.reduce-motion .dsh-pe-hover-dust { animation: none !important; }
+  html.reduce-motion .dsh-pe-orbit, html.reduce-motion .dsh-pe-core, html.reduce-motion .dsh-pe-dust, html.reduce-motion .dsh-pe-sheen::after, html.reduce-motion .dsh-pe-pop, html.reduce-motion .dsh-pe-ripple, html.reduce-motion .dsh-pe-spark, html.reduce-motion .dsh-pe-pulse, html.reduce-motion .dsh-pe-notice, html.reduce-motion .dsh-pe-idle-core, html.reduce-motion .dsh-pe-hover-orbit, html.reduce-motion .dsh-pe-hover-dust, html.reduce-motion .dsh-pe-composer-glow, html.reduce-motion .dsh-pe-composer-success, html.reduce-motion .dsh-pe-composer-ring { animation: none !important; }
   html.reduce-motion .dsh-pe-dust, html.reduce-motion .dsh-pe-sheen, html.reduce-motion .dsh-pe-aura { display: none; }
-  html.reduce-motion .dsh-pe-ripple, html.reduce-motion .dsh-pe-spark, html.reduce-motion .dsh-pe-pulse { opacity: 0; }
+  html.reduce-motion .dsh-pe-ripple, html.reduce-motion .dsh-pe-spark, html.reduce-motion .dsh-pe-pulse, html.reduce-motion .dsh-pe-composer-ring { opacity: 0; }
+  html.reduce-motion .dsh-pe-composer-glow { --dsw-elevation-stroke-color: color-mix(in srgb, var(--pe-accent) 55%, var(--dsw-alias-border-l2, transparent)); }
+  html.reduce-motion .dsh-pe-composer-success { box-shadow: var(--dsw-elevation-soft, none), 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 40%, transparent); }
+
+  /* ===== 与插件 client.js 一致的设置面板样式（1.0.12 / 1.0.13） ===== */
+  .dsh-pe-settings { --pe-accent: var(--dsw-alias-brand-primary, #4d70ff); --pe-on-accent: var(--dsw-alias-label-primary-foreground, #fff); --pe-surface: var(--dsw-alias-card-fill, rgba(127, 127, 127, .08)); --pe-border: var(--dsw-alias-border-l2, rgba(127, 127, 127, .3)); --pe-muted: var(--dsw-alias-label-secondary, rgba(127, 127, 127, .95)); display: grid; gap: 16px; width: 100%; max-width: 760px; min-width: 0; color: var(--dsw-alias-label-primary, inherit); font-size: 13px; line-height: 1.5; }
+  .dsh-pe-settings *, .dsh-pe-settings *::before, .dsh-pe-settings *::after { box-sizing: border-box; }
+  .dsh-pe-settings-head { display: grid; gap: 5px; }
+  .dsh-pe-settings-title { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; color: var(--dsw-alias-label-primary, inherit); }
+  .dsh-pe-settings-desc { max-width: 64ch; margin: 0; color: var(--pe-muted); font-size: 12.5px; line-height: 1.6; }
+  .dsh-pe-settings-note { margin: 0; color: var(--pe-muted); font-size: 12.5px; line-height: 1.6; }
+  .dsh-pe-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .dsh-pe-mode { position: relative; display: flex; align-items: flex-start; gap: 10px; min-width: 0; min-height: 74px; margin: 0; padding: 12px 13px; border: 1px solid var(--pe-border); border-radius: 12px; background: var(--pe-surface); cursor: pointer; transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+  .dsh-pe-mode:hover { border-color: var(--dsw-alias-border-l2, rgba(160, 160, 160, .55)); }
+  .dsh-pe-mode:has(input:checked) { border-color: var(--pe-accent); background: color-mix(in srgb, var(--pe-accent) 7%, var(--pe-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pe-accent) 38%, transparent); }
+  .dsh-pe-mode:has(input:focus-visible) { outline: 2px solid var(--pe-accent); outline-offset: 2px; }
+  .dsh-pe-mode:has(input:disabled) { cursor: not-allowed; opacity: .58; }
+  .dsh-pe-mode input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--pe-accent); cursor: inherit; }
+  .dsh-pe-mode-copy { display: grid; gap: 3px; min-width: 0; }
+  .dsh-pe-mode-title { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--dsw-alias-label-primary, inherit); }
+  .dsh-pe-mode-hint { font-size: 12px; line-height: 1.5; color: var(--pe-muted); }
+  .dsh-pe-current { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--pe-border); border-radius: 12px; background: var(--pe-surface); }
+  .dsh-pe-current-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--pe-accent) 10%, transparent); color: var(--dsw-alias-label-primary, inherit); }
+  .dsh-pe-current-copy { display: grid; gap: 3px; min-width: 0; }
+  .dsh-pe-current-title { margin: 0; font-weight: 600; line-height: 1.5; color: var(--dsw-alias-label-primary, inherit); }
+  .dsh-pe-current-desc { margin: 0; color: var(--pe-muted); font-size: 12px; line-height: 1.6; }
+  .dsh-pe-panel { display: grid; gap: 14px; min-width: 0; padding: 16px; border: 1px solid var(--pe-border); border-radius: 12px; background: var(--pe-surface); }
+  .dsh-pe-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px 14px; min-width: 0; }
+  .dsh-pe-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+  .dsh-pe-field label { font-size: 12px; line-height: 1.4; font-weight: 600; color: var(--dsw-alias-label-primary, inherit); }
+  .dsh-pe-input { width: 100%; height: 38px; margin: 0; padding: 0 11px; border: 1px solid var(--pe-border); border-radius: 9px; background: var(--dsw-alias-bg-base, #1b1b1b); color: var(--dsw-alias-label-primary, inherit); font: inherit; font-size: 13px; line-height: 1.4; outline: none; transition: border-color .16s ease, box-shadow .16s ease, opacity .16s ease; }
+  .dsh-pe-input::placeholder { color: var(--pe-muted); opacity: .8; }
+  .dsh-pe-input:hover:not(:disabled) { border-color: var(--dsw-alias-border-l2, rgba(160, 160, 160, .55)); }
+  .dsh-pe-input:focus-visible { border-color: var(--pe-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pe-accent) 20%, transparent); }
+  .dsh-pe-input:disabled { cursor: not-allowed; opacity: .62; }
+  .dsh-pe-select { cursor: pointer; }
+  .dsh-pe-select:disabled { cursor: not-allowed; }
+  .dsh-pe-field--reasoning { grid-column: 1 / -1; max-width: 340px; }
+  .dsh-pe-field-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-height: 18px; font-size: 12px; line-height: 1.5; color: var(--pe-muted); }
+  .dsh-pe-field-note { margin: 0; }
+  .dsh-pe-field-note[data-tone="error"] { color: var(--dsw-alias-state-error-primary, #ec1313); }
+  .dsh-pe-retry { min-height: 24px; margin: -3px -4px; padding: 3px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--pe-accent); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .dsh-pe-retry:hover:not(:disabled) { background: color-mix(in srgb, var(--pe-accent) 8%, transparent); }
+  .dsh-pe-retry:focus-visible { outline: 2px solid var(--pe-accent); outline-offset: 2px; }
+  .dsh-pe-helper { margin: 0; color: var(--pe-muted); font-size: 12px; line-height: 1.55; }
+  .dsh-pe-settings-error { margin: 0; color: var(--dsw-alias-state-error-primary, #ec1313); font-size: 12px; line-height: 1.5; }
+  .dsh-pe-settings-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 14px; border-top: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, .18)); }
+  .dsh-pe-status { display: inline-flex; align-items: center; gap: 6px; min-height: 20px; margin: 0; color: var(--pe-muted); font-size: 12px; line-height: 1.5; }
+  .dsh-pe-status::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+  .dsh-pe-status[data-tone="success"] { color: var(--dsw-alias-state-success-primary, #22c55e); }
+  .dsh-pe-status[data-tone="error"] { color: var(--dsw-alias-state-error-primary, #ec1313); }
+  .dsh-pe-settings .dsh-pe-save { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 112px; height: 36px; margin: 0 0 0 auto; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; background: var(--dsw-alias-button-primary-fill, var(--pe-accent)); color: var(--pe-on-accent); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .16s ease, transform .12s ease, opacity .16s ease; }
+  .dsh-pe-settings .dsh-pe-save:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, var(--pe-accent)); }
+  .dsh-pe-settings .dsh-pe-save:active:not(:disabled) { transform: translateY(1px); }
+  .dsh-pe-settings .dsh-pe-save:focus-visible { outline: 2px solid var(--pe-accent); outline-offset: 3px; }
+  .dsh-pe-settings .dsh-pe-save:disabled { background: var(--dsw-alias-button-primary-fill, var(--pe-accent)); color: var(--pe-on-accent); cursor: progress; opacity: .82; }
+  @media (max-width: 640px) { .dsh-pe-modes, .dsh-pe-fields { grid-template-columns: 1fr; } .dsh-pe-field--reasoning { max-width: none; } .dsh-pe-settings-foot { align-items: stretch; } .dsh-pe-settings .dsh-pe-save { width: 100%; } }
+  html.reduce-motion .dsh-pe-mode, html.reduce-motion .dsh-pe-input, html.reduce-motion .dsh-pe-save { transition: none; }
 
   /* ===== 状态一览 ===== */
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
@@ -184,6 +272,11 @@
   .g-row .model { font-size: 11.5px; }
   .g-notice-demo { margin-top: 10px; display: flex; justify-content: flex-end; }
   .dsh-pe-notice--static { position: static; animation: none; }
+  .border-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .b-card { background: var(--page-bg); border: 1px solid var(--page-border); border-radius: 12px; padding: 12px 14px 14px; }
+  .b-card .g-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .b-card .g-desc { font-size: 11.5px; color: var(--page-muted); margin-bottom: 10px; min-height: 17px; }
+  .b-mini { min-height: 64px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 12px; background: var(--composer-bg); border: 1px solid var(--composer-border); border-radius: 14px; }
 
   /* ===== 改动前对照 ===== */
   .old-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -202,8 +295,8 @@
 <div class="page">
   <header class="page-head">
     <div>
-      <h1>dsh-prompt-enhancer-plus · 交互效果演示 <span class="badge">1.0.9 · 可交互</span></h1>
-      <p>这是 PR 的交互演示页：与插件 <code>client.js</code> 1.0.9 使用同一套 <code>dsh-pe-*</code> 样式与状态机，用假模型模拟「首字延迟 → 流式写入」。不需要安装插件，直接点下面的 ✦ 就能走完整个流程。真实插件在 DSH 中由宿主 SSE 推送、逐帧写入输入框（见 <code>index.js</code> <code>streamEnhance</code> 与 <code>client.js</code>）。</p>
+      <h1>dsh-prompt-enhancer-plus · 交互效果演示 <span class="badge">1.0.15 · 可交互</span></h1>
+      <p>与插件 <code>client.js</code> 1.0.15 使用同一套 <code>dsh-pe-*</code> 样式、设置表单与状态机，用假模型模拟「首字延迟 → 流式写入 → 路由回显」。不需要安装插件，直接点 ✦ 走完整个流程；真实插件由宿主 SSE 推送（<code>POST /api/prompt-enhancer/v2</code>，见 <code>index.js</code> <code>streamEnhance</code> 与 <code>client.js</code>）。</p>
     </div>
     <div class="controls">
       <div class="seg" role="group" aria-label="主题">
@@ -212,13 +305,14 @@
       </div>
       <label class="check"><input type="checkbox" id="toggle-motion"> 减少动态效果</label>
       <label class="check"><input type="checkbox" id="toggle-fail"> 模拟增强失败</label>
+      <label class="check"><input type="checkbox" id="toggle-options-fail"> 模拟选项读取失败</label>
     </div>
   </header>
 
   <section class="panel">
     <h2>可交互体验</h2>
-    <p class="sub">草稿可编辑。点击 ✦ 体验：<code>idle</code> → 按压涟漪 → 增强中（彗星环，再点可取消）→ <b>强化后的文稿流式写入输入框</b>（逐字浮现、尾部跟随光标，写完才切成功勾选）→ 恢复原文（撤回箭头）→ 点击恢复并出现浮层提示。按钮全程仅图标、无文案，状态靠图标/动效/颜色与 <code>aria-label</code>、<code>title</code> 传达；等待或流式写入期间手动编辑草稿会触发内容漂移保护。</p>
-    <div class="composer">
+    <p class="sub">草稿可编辑。点击 ✦ 体验：<code>idle</code> → 按压涟漪 → 增强中（彗星环 + 对话框金色呼吸光晕，再点可取消）→ <b>强化后的文稿流式写入输入框</b>（逐字浮现、尾部跟随光标，写完才切成功勾选 + 双圈绿色脉冲环）→ 恢复原文（撤回箭头）→ 点击恢复并出现浮层提示。成功与失败响应都会回显实际使用的 <code>route</code>，在下方与「增强模型」设置联动显示。</p>
+    <div class="composer" id="pe-composer" data-composer-card>
       <div class="draft" id="pe-draft" contenteditable="true" spellcheck="false" data-placeholder="发消息或创建任务，/ 调用指令，@ 文件或对话" role="textbox" aria-multiline="true" aria-label="草稿">帮我写一个快速排序</div>
       <div class="toolbar">
         <div class="toolbar-left">
@@ -245,12 +339,25 @@
       <span>提示：按钮为真实 <code>&lt;button&gt;</code>，Tab 聚焦后按 Enter / 空格同样会触发涟漪与流程。</span>
       <span id="state-readout">当前状态：idle</span>
     </div>
+    <div class="route-box" id="route-readout"><span class="route-tag">route</span><span>等待增强响应…（成功与失败响应均回显实际路由）</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>增强模型设置（可交互复刻）</h2>
+    <p class="sub">对应设置 → 插件 → 增强提示词按钮 Plus → 设置（<code>plugins.bundle.config</code> 槽位，<code>POST /api/prompt-enhancer/v2/options</code>）。切换模式并保存后，上方演示的 <code>route</code> 回显会立即跟随；选项来自 <code>llm.listProviders()</code> / <code>listModels()</code> / <code>resolveModelInfo()</code> 的模拟目录。</p>
+    <div id="settings-root"></div>
   </section>
 
   <section class="panel">
     <h2>全部状态一览（静态复刻）</h2>
     <p class="sub">与上方交互按钮使用同一套 <code>dsh-pe-*</code> 样式；按压/脉冲动画停在代表性帧。</p>
     <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="panel">
+    <h2>对话框边框反馈（1.0.13）</h2>
+    <p class="sub">只给宿主 <code>[data-composer-card]</code> 加类与脉冲环，不改按钮与输入框内容；取消、失败、恢复原文及卸载时会清理，不留残留动画。</p>
+    <div class="border-gallery" id="border-gallery"></div>
   </section>
 
   <section class="panel">
@@ -271,31 +378,35 @@
         <h3>状态与节奏</h3>
         <ul>
           <li>悬停 / 按压：底色过渡 160ms，按压 <code>scale(.86)</code>，涟漪 420ms + 4 颗星点 460ms</li>
-          <li>悬停（idle）：圆形底色 + 星芒呼吸 1.4s + 环绕发光粒子 2.4s 匀速 + 3 颗星尘 1.8s 交错闪烁 + 流光 1.25s；未悬停时全部暂停，悬停淡入 180ms</li>
+          <li>悬停 / 键盘聚焦（idle）：圆形底色 + 星芒呼吸 1.4s + 环绕发光粒子 2.4s 匀速 + 3 颗星尘 1.8s 交错闪烁 + 流光 1.25s；未激活时全部暂停，淡入 180ms</li>
           <li>增强中：彗星环 0.9s 匀速（三段尾迹 + 发光光点）、星芒呼吸 1.2s、星尘粒子 1.8s 交错闪烁、流光 1.25s；仅图标，点击取消</li>
-          <li>无胶囊边界：不再显示边框与状态底色，只有 hover / 按压有圆形底色反馈；图标形态与动效承担状态表达</li>
-          <li>宽度稳定：所有状态均为 26×26 图标按钮（无文案），不存在宽度变化</li>
+          <li>对话框边框：增强中 <code>dsh-pe-composer-glow</code> 金色呼吸光晕 1.6s；成功切为 <code>dsh-pe-composer-success</code> 绿色收敛光晕 1.4s，并叠加两圈错峰 140ms 的 <code>dsh-pe-composer-ring</code> 脉冲环（0.95s）</li>
+          <li>宽度稳定：所有状态均为 26×26 图标按钮（无文案、无胶囊边界），不存在宽度变化</li>
           <li>流式写入：本演示页用 1.7s 模拟首字延迟，再用 requestAnimationFrame 按帧写入（约 15ms/字、650–2000ms，轻微缓出），尾部有呼吸光标并自动滚动到末尾；真实插件的节奏由模型输出决定，客户端每帧追赶剩余量的 20%，把网络分块的跳跃摊平</li>
           <li>流式期间：按钮保持「增强中」可点击取消；中途取消保留已写入的部分，并仍可点撤回箭头还原原文；手动编辑则立即停止写入并保留当前内容</li>
-          <li>成功：勾选 420ms 回弹 + 脉冲 700ms；保持 1.5s 且不响应点击（防误触），之后切为撤回箭头（恢复原文）</li>
+          <li>成功：勾选 420ms 回弹 + 脉冲 700ms；保持 1.5s 且不响应点击（防误触），之后切为撤回箭头（恢复原文）；写入失败时还原原文并提示错误</li>
           <li>提示：浮层 chip 180ms 淡入，2.4s 自动消失（错误 4.2s、长错误自动换行）；相同提示可重播；左边缘固定（left: 0），随文案向右展开</li>
         </ul>
       </div>
       <div>
-        <h3>主题与可访问性</h3>
+        <h3>增强模型设置与路由回显</h3>
         <ul>
-          <li>颜色走宿主 <code>--dsw-alias-*</code> token（缺失时回退内置色），亮 / 暗主题自适应</li>
-          <li>强调色：亮色 <code>#b8862b</code>，暗色 <code>#e8c56a</code>（跟随 <code>body[data-ds-dark-theme]</code>）</li>
-          <li>真实 <code>&lt;button&gt;</code> + <code>aria-label</code> 随状态更新 + <code>aria-busy</code> + 常驻 <code>role=status</code> 播报</li>
-          <li><code>:focus-visible</code> 用宿主品牌色描边；<code>prefers-reduced-motion: reduce</code> 下关闭全部动画与位移，流式写入也改为一次性落全量文本</li>
+          <li><code>mode=current</code>：隐藏全部下拉，显示「自动跟随当前窗口」说明，不传 <code>reasoningEffort</code></li>
+          <li><code>mode=custom</code>：Provider → 模型 → 思考等级三级联动加载，提供加载、空列表、失败重试与失效档位提示；加载失败或请求竞态不会覆盖已有配置</li>
+          <li>旧配置中已不在当前目录的 <code>provider</code> / <code>model</code> 与失效思考等级仍保留展示（标为「当前配置值」），不会被静默清空</li>
+          <li>保存按钮不再预先禁用：点击后校验并聚焦缺失项，无改动时提示「当前没有未保存的更改」，结果在页脚持续播报；Host 字段均为 <code>volatile</code>，保存后立即生效</li>
+          <li>增强接口 <code>POST /api/prompt-enhancer/v2</code> 与选项接口 <code>/options</code> 共用 <code>connection.admit()</code> 同源门禁；认证依赖在注入 <code>connection:authentication</code> 的 Cordis 子作用域中解析</li>
+          <li>一次性 JSON 与 SSE 的 <code>done</code> / <code>error</code> 均回显实际 <code>route</code>（<code>provider</code>、<code>model</code>，非空时含 <code>reasoningEffort</code>），值与传给 <code>llm.stream()</code> 的完全一致</li>
         </ul>
       </div>
       <div>
-        <h3>保持不变</h3>
+        <h3>主题、可访问性与兼容</h3>
         <ul>
-          <li>取消、恢复原文、内容漂移保护与失败还原原文逻辑不变</li>
-          <li>DSH 0.3.x DOM 读写回退、0.4.x <code>useInput</code> / <code>inputActions</code> 路径不变</li>
-          <li>提示词（UR / WR）、<code>finalize</code> 定稿规则与既有路由行为不变（<code>stream: true</code> 才走 SSE，其余仍返回一次性 JSON）</li>
+          <li>颜色走宿主 <code>--dsw-alias-*</code> token（缺失时回退内置色），亮 / 暗主题自适应</li>
+          <li>强调色：亮色 <code>#b8862b</code>，暗色 <code>#e8c56a</code>（跟随 <code>body[data-ds-dark-theme]</code>）</li>
+          <li>真实 <code>&lt;button&gt;</code> + <code>aria-label</code> 随状态更新 + <code>aria-busy</code> + 常驻 <code>role=status</code> 播报；<code>:focus-visible</code> 用宿主品牌色描边</li>
+          <li><code>prefers-reduced-motion: reduce</code> 下关闭全部动画与位移，跳过流式并一次性写入完整结果</li>
+          <li>内部标识保持不变：插件行 id / 设置命名空间 / 输入框槽位 id 均为 <code>prompt-enhancer</code>；包名 1.0.15 起为 <code>dsh-prompt-enhancer-plus</code>（由 <code>dsh-prompt-enhancer-workbuddy</code> 更名），通过 GitHub Release tarball 安装</li>
         </ul>
       </div>
     </div>
@@ -336,7 +447,7 @@
 
   var SPARKS = [[14, -11, 0], [-14, -8, 30], [11, 12, 20], [-10, 11, 45]];
 
-  function fxMarkup(pressedKey) {
+  function fxMarkup() {
     var html = '<span class="dsh-pe-fx" data-fx="press" aria-hidden="true"><span class="dsh-pe-ripple"></span>';
     for (var i = 0; i < SPARKS.length; i++) {
       var s = SPARKS[i];
@@ -365,20 +476,41 @@
     return '<span class="dsh-pe-glyph">' + inner + '</span>';
   }
 
-
   // ===== 可交互按钮 =====
+  var composer = document.getElementById('pe-composer');
   var root = document.getElementById('pe-root');
   var btn = document.getElementById('pe-btn');
   var sr = document.getElementById('pe-sr');
   var draftEl = document.getElementById('pe-draft');
   var readout = document.getElementById('state-readout');
+  var routeReadout = document.getElementById('route-readout');
   var failToggle = document.getElementById('toggle-fail');
 
-  var state = { busy: false, streaming: false, backup: null, result: null, justEnhanced: false, pressed: 0, notice: null, drift: false, noticeSeq: 0, streamBefore: '', streamOut: '', streamStart: 0, streamDur: 0, streamCount: -1 };
+  var activeConfig = { mode: 'current', provider: '', model: '', reasoningEffort: '' };
+  // 与 index.js publicRoute 一致：实际传给 llm.stream 的 provider / model / reasoningEffort
+  function activeRoute() {
+    if (activeConfig.mode === 'custom') {
+      var route = { provider: activeConfig.provider, model: activeConfig.model };
+      if (activeConfig.reasoningEffort) route.reasoningEffort = activeConfig.reasoningEffort;
+      return route;
+    }
+    return { provider: 'deepseek', model: 'DeepSeek-V4.1-Flash' };
+  }
+  function renderRoute(route) {
+    var modeNote = activeConfig.mode === 'current' ? '沿用当前窗口模型，不传思考等级' : '指定模型路由';
+    if (!route) {
+      routeReadout.innerHTML = '<span class="route-tag">route</span><span>等待增强响应…（当前模式：' + modeNote + '，成功与失败响应均回显）</span>';
+      return;
+    }
+    routeReadout.innerHTML = '<span class="route-tag">route</span><code>' + JSON.stringify(route) + '</code><span>' + modeNote + '</span>';
+  }
+
+  var state = { busy: false, streaming: false, backup: null, result: null, justEnhanced: false, pressed: 0, notice: null, drift: false, noticeSeq: 0, streamBefore: '', streamOut: '', streamStart: 0, streamDur: 0, streamCount: -1, route: null };
   var lastPressedKey = -1;
   var lastShowSuccess = false;
   var lastNoticeId = -1;
   var lastState = '';
+  var lastComposerPhase = '';
   var enhanceTimer = null;
   var successTimer = null;
   var noticeTimer = null;
@@ -392,6 +524,24 @@
     var showSuccess = state.justEnhanced && canRevert;
     var st = state.busy ? 'busy' : showSuccess ? 'success' : canRevert ? 'revert' : 'idle';
     return { state: st, canRevert: canRevert, showSuccess: showSuccess };
+  }
+
+  // 对话框边框随增强状态切换：busy 金色呼吸光晕、success 绿色收敛光晕 + 双圈脉冲环，其余状态清理
+  function setComposerFx(phase) {
+    if (phase === lastComposerPhase) return;
+    lastComposerPhase = phase;
+    composer.classList.remove('dsh-pe-composer-glow', 'dsh-pe-composer-success');
+    var old = composer.querySelectorAll(':scope > .dsh-pe-composer-ring');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    if (phase === 'glow') { composer.classList.add('dsh-pe-composer-glow'); return; }
+    if (phase !== 'success') return;
+    composer.classList.add('dsh-pe-composer-success');
+    for (var j = 0; j < 2; j++) {
+      var ring = document.createElement('span');
+      ring.className = j === 0 ? 'dsh-pe-composer-ring' : 'dsh-pe-composer-ring dsh-pe-composer-ring--delay';
+      ring.setAttribute('aria-hidden', 'true');
+      composer.appendChild(ring);
+    }
   }
 
   function notify(text, tone) {
@@ -411,6 +561,7 @@
     var html = glyphHtml(st);
     // 仅在状态切换时重建按钮内容，避免 pointerdown 时替换掉点击目标导致 click 不触发
     if (st !== lastState) { lastState = st; btn.innerHTML = html; }
+    setComposerFx(state.busy ? 'glow' : c.showSuccess ? 'success' : 'idle');
     // 按压涟漪（仅 pressed 变化时重放，避免输入时重复触发）
     if (state.pressed !== lastPressedKey) {
       lastPressedKey = state.pressed;
@@ -446,6 +597,7 @@
       n.dataset.tone = state.notice.tone;
     }
     readout.textContent = '当前状态：' + st + (state.streaming ? ' · 流式写入中 ' + Math.round((state.streamCount / Math.max(1, state.streamOut.length)) * 100) + '%' : '') + (state.notice ? ' · 提示：' + state.notice.text : '');
+    renderRoute(state.route);
   }
 
   function makeCaret() {
@@ -475,6 +627,7 @@
       state.busy = false;
       draftEl.textContent = out;
       state.backup = before; state.result = out; state.justEnhanced = true;
+      state.route = activeRoute();
       render();
       clearTimeout(successTimer);
       successTimer = setTimeout(function () { state.justEnhanced = false; render(); }, 1500);
@@ -498,13 +651,14 @@
         render();
       }
       if (t < 1) { streamRaf = requestAnimationFrame(step); return; }
-      // 收尾：去掉光标，写入完整结果，进入成功态
+      // 收尾：去掉光标，写入完整结果，进入成功态并回显实际路由
       streamRaf = null;
       removeCaret();
       draftEl.textContent = out;
       state.streaming = false;
       state.busy = false;
       state.backup = before; state.result = out; state.justEnhanced = true;
+      state.route = activeRoute();
       render();
       clearTimeout(successTimer);
       successTimer = setTimeout(function () { state.justEnhanced = false; render(); }, 1500);
@@ -554,12 +708,12 @@
     }
     var before = draftText();
     if (!before || before.trim() === '') { notify('请先输入一点内容', 'info'); render(); return; }
-    state.busy = true; state.drift = false; state.notice = null;
+    state.busy = true; state.drift = false; state.notice = null; state.route = null;
     clearTimeout(noticeTimer);
     render();
     enhanceTimer = setTimeout(function () {
       if (state.drift) { state.busy = false; notify('草稿已改动，未覆盖', 'info'); render(); return; }
-      if (failToggle.checked) { state.busy = false; notify('增强失败: 模拟上游超时（HTTP 504）', 'error'); render(); return; }
+      if (failToggle.checked) { state.busy = false; state.route = activeRoute(); notify('增强失败: 模拟上游超时（HTTP 504）', 'error'); render(); return; }
       // 模拟首字延迟结束：开始把结果流式写入输入框（此时仍处于 busy，直到写完）
       beginStream(before, fakeEnhanced(before));
     }, 1700);
@@ -586,7 +740,7 @@
   // ===== 静态状态一览 =====
   var GALLERY = [
     { title: 'idle', desc: '26px 幽灵圆钮，透明度 .78', state: 'idle', label: '' },
-    { title: 'hover', desc: '圆形底色 + 星芒呼吸 + 环绕发光粒子 + 星尘 + 流光', state: 'idle', label: '', hover: true },
+    { title: 'hover / focus', desc: '圆形底色 + 星芒呼吸 + 环绕发光粒子 + 星尘 + 流光', state: 'idle', label: '', hover: true },
     { title: 'pressed', desc: '缩放 .86 + 涟漪环 + 4 颗星点', state: 'idle', label: '', pressed: true },
     { title: 'busy', desc: '彗星环 + 发光粒子 + 星芒呼吸 + 星尘 + 流光', state: 'busy', label: '' },
     { title: 'success', desc: '绿色勾选 + 脉冲环（仅图标）', state: 'success', label: '', success: true },
@@ -611,6 +765,229 @@
       (item.notice ? '<div class="g-notice-demo"><span class="dsh-pe-notice dsh-pe-notice--static" data-tone="' + item.notice.tone + '">' + item.notice.text + '</span></div>' : '') + '</div>';
   }).join('');
 
+  // ===== 对话框边框状态一览（静态复刻） =====
+  var BORDER_ITEMS = [
+    { title: 'idle', desc: '默认宿主描边，无附加类', phase: '' },
+    { title: 'busy · 金色呼吸光晕', desc: 'dsh-pe-composer-glow，1.6s 呼吸', phase: 'glow', btn: 'busy' },
+    { title: 'success · 双圈绿色脉冲', desc: 'dsh-pe-composer-success + 2 圈错峰 140ms', phase: 'success', btn: 'success' }
+  ];
+  var borderEl = document.getElementById('border-gallery');
+  borderEl.innerHTML = BORDER_ITEMS.map(function (item) {
+    var cls = item.phase === 'glow' ? ' dsh-pe-composer-glow' : item.phase === 'success' ? ' dsh-pe-composer-success is-frozen' : '';
+    var rings = item.phase === 'success'
+      ? '<span class="dsh-pe-composer-ring" aria-hidden="true"></span><span class="dsh-pe-composer-ring dsh-pe-composer-ring--delay" aria-hidden="true"></span>'
+      : '';
+    var button = item.btn
+      ? '<span class="dsh-pe-root">' + galleryButtonHtml({ state: item.btn, success: item.btn === 'success' }) + '</span>'
+      : '<span class="dsh-pe-root">' + galleryButtonHtml({ state: 'idle' }) + '</span>';
+    return '<div class="b-card"><div class="g-title">' + item.title + '</div><div class="g-desc">' + item.desc + '</div>' +
+      '<div class="b-mini' + cls + '">' + rings + button + '<span class="model" aria-hidden="true">DeepSeek-V4.1-Flash</span></div></div>';
+  }).join('');
+
+  // ===== 增强模型设置（与 client.js EnhancerSettings 一致的联动与反馈） =====
+  var CATALOG = {
+    deepseek: { name: 'DeepSeek', models: [
+      { id: 'DeepSeek-V4.1-Flash', name: 'DeepSeek V4.1 Flash', efforts: [{ id: 'low', name: '低' }, { id: 'medium', name: '中' }, { id: 'high', name: '高' }], defaultEffort: 'medium' },
+      { id: 'DeepSeek-V4.1-Reasoner', name: 'DeepSeek V4.1 Reasoner', efforts: [{ id: 'minimal', name: '极简' }, { id: 'medium', name: '中' }, { id: 'high', name: '高' }], defaultEffort: 'high' }
+      ] },
+    openai: { name: 'OpenAI', models: [
+      { id: 'gpt-5-mini', name: 'GPT-5 mini', efforts: [{ id: 'low', name: '低' }, { id: 'medium', name: '中' }, { id: 'high', name: '高' }], defaultEffort: 'medium' }
+      ] }
+  };
+  var optionsFailToggle = document.getElementById('toggle-options-fail');
+  var settingsRoot = document.getElementById('settings-root');
+  var idleOpt = function () { return { status: 'idle', items: [], defaultEffort: '', error: '' }; };
+  var optState = { providers: idleOpt(), models: idleOpt(), efforts: idleOpt() };
+  var sDraft = { mode: 'current', provider: '', model: '', reasoningEffort: '' };
+  var sDirty = false;
+  var sSaving = false;
+  var sValidated = false;
+  var sMessage = null;
+  var loadSeq = 0;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function delay(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  function mockFetch(kind, payload) {
+    return delay(260).then(function () {
+      if (optionsFailToggle.checked) throw new Error('模拟网络错误');
+      if (kind === 'providers') return { providers: Object.keys(CATALOG).map(function (id) { return { id: id, name: CATALOG[id].name }; }) };
+      if (kind === 'models') return { models: CATALOG[payload.provider].models.map(function (m) { return { id: m.id, name: m.name }; }) };
+      var entry = CATALOG[payload.provider].models.find(function (m) { return m.id === payload.model; });
+      return { efforts: entry ? entry.efforts : [], defaultEffort: entry ? entry.defaultEffort : '' };
+    });
+  }
+  function findModel(provider, model) {
+    var p = CATALOG[provider];
+    return p ? p.models.find(function (m) { return m.id === model; }) : null;
+  }
+  function withCurrentOption(items, current) {
+    var result = items.slice();
+    if (current && !result.some(function (item) { return item.id === current; })) result.push({ id: current, name: current, currentOnly: true });
+    return result;
+  }
+  function optionLabel(item) {
+    if (item.currentOnly) return item.id + ' — 当前配置值';
+    return item.name && item.name !== item.id ? item.name + ' (' + item.id + ')' : item.id;
+  }
+  function optionNote(state, current, loadingText, emptyText) {
+    if (state.status === 'loading') return { tone: 'info', text: loadingText };
+    if (state.status === 'error') return { tone: 'error', text: '选项读取失败: ' + state.error };
+    if (state.status !== 'ready') return null;
+    if (current && !state.items.some(function (item) { return item.id === current; })) return { tone: 'info', text: '当前配置不在可用列表中，仍会保留原值' };
+    if (state.items.length === 0) return { tone: 'info', text: emptyText };
+    return null;
+  }
+  function fieldFoot(note, retryKey, label) {
+    return '<div class="dsh-pe-field-foot">' +
+      (note ? '<span class="dsh-pe-field-note" data-tone="' + note.tone + '">' + esc(note.text) + '</span>' : '') +
+      (note && note.tone === 'error' ? '<button type="button" class="dsh-pe-retry" data-retry="' + retryKey + '" aria-label="重试读取' + label + '">重试</button>' : '') +
+      '</div>';
+  }
+
+  // 三级目录按 Provider → 模型 → 思考等级联动加载；序号校验避免旧响应覆盖新选择
+  function loadOptions() {
+    var seq = ++loadSeq;
+    if (sDraft.mode !== 'custom') {
+      optState = { providers: idleOpt(), models: idleOpt(), efforts: idleOpt() };
+      renderSettings();
+      return;
+    }
+    optState.providers = { status: 'loading', items: [], defaultEffort: '', error: '' };
+    optState.models = idleOpt();
+    optState.efforts = idleOpt();
+    renderSettings();
+    mockFetch('providers', {}).then(function (data) {
+      if (seq !== loadSeq) return;
+      optState.providers = { status: 'ready', items: data.providers, defaultEffort: '', error: '' };
+      var p = sDraft.provider;
+      if (!p || !CATALOG[p]) { renderSettings(); return; }
+      optState.models = { status: 'loading', items: [], defaultEffort: '', error: '' };
+      renderSettings();
+      return mockFetch('models', { provider: p }).then(function (modelData) {
+        if (seq !== loadSeq) return;
+        optState.models = { status: 'ready', items: modelData.models, defaultEffort: '', error: '' };
+        if (!findModel(p, sDraft.model)) { renderSettings(); return; }
+        optState.efforts = { status: 'loading', items: [], defaultEffort: '', error: '' };
+        renderSettings();
+        return mockFetch('efforts', { provider: p, model: sDraft.model }).then(function (effortData) {
+          if (seq !== loadSeq) return;
+          optState.efforts = { status: 'ready', items: effortData.efforts, defaultEffort: effortData.defaultEffort, error: '' };
+          renderSettings();
+        });
+      });
+    }).catch(function (err) {
+      if (seq !== loadSeq) return;
+      var stage = optState.providers.status === 'loading' ? 'providers' : optState.models.status === 'loading' ? 'models' : 'efforts';
+      optState[stage] = { status: 'error', items: [], defaultEffort: '', error: err.message };
+      renderSettings();
+    });
+  }
+
+  function renderSettings() {
+    var custom = sDraft.mode === 'custom';
+    var providerChoices = withCurrentOption(optState.providers.items, sDraft.provider);
+    var modelChoices = withCurrentOption(optState.models.items, sDraft.model);
+    var defaultEffort = optState.efforts.defaultEffort;
+    var defaultName = defaultEffort ? (optState.efforts.items.find(function (i) { return i.id === defaultEffort; }) || { name: defaultEffort }).name : '';
+    var reasoningChoices = withCurrentOption([{ id: '', name: defaultName ? '模型默认 (' + defaultName + ')' : '模型默认' }].concat(optState.efforts.items), sDraft.reasoningEffort);
+    var missing = custom && (!sDraft.provider || !sDraft.model);
+    var invalidReasoning = custom && !!sDraft.reasoningEffort && optState.efforts.status === 'ready' && !optState.efforts.items.some(function (i) { return i.id === sDraft.reasoningEffort; });
+    var showMissing = sValidated && missing;
+    var providerNote = optionNote(optState.providers, sDraft.provider, '正在读取 Provider…', '当前没有可用的 Provider');
+    var modelNote = optionNote(optState.models, sDraft.model, '正在读取模型…', '该 Provider 没有可用模型');
+    var effortNote = optionNote(optState.efforts, '', '正在读取思考等级…', '该模型未提供思考等级');
+    var html = '<header class="dsh-pe-settings-head"><h3 class="dsh-pe-settings-title">增强模型</h3>' +
+      '<p class="dsh-pe-settings-desc">选择增强提示词使用的模型与思考等级。选项来自当前运行时，保存后立即生效。</p></header>' +
+      '<fieldset class="dsh-pe-modes" aria-label="模型来源">' +
+        '<label class="dsh-pe-mode"><input type="radio" name="dsh-pe-model-source" value="current"' + (custom ? '' : ' checked') + '>' +
+          '<span class="dsh-pe-mode-copy"><span class="dsh-pe-mode-title">沿用当前窗口模型</span><span class="dsh-pe-mode-hint">跟随当前窗口模型，自动同步。</span></span></label>' +
+        '<label class="dsh-pe-mode"><input type="radio" name="dsh-pe-model-source" value="custom"' + (custom ? ' checked' : '') + '>' +
+          '<span class="dsh-pe-mode-copy"><span class="dsh-pe-mode-title">指定模型</span><span class="dsh-pe-mode-hint">固定使用一组 Provider、模型与思考等级。</span></span></label>' +
+      '</fieldset>';
+    if (custom) {
+      html += '<section class="dsh-pe-panel" aria-label="指定模型"><div class="dsh-pe-fields">' +
+        '<div class="dsh-pe-field"><label for="dsh-pe-provider">Provider</label><select id="dsh-pe-provider" class="dsh-pe-input dsh-pe-select" data-field="provider"' +
+          (optState.providers.status !== 'ready' || providerChoices.length === 0 ? ' disabled' : '') + '>' +
+          '<option value="" disabled>请选择 Provider</option>' +
+          providerChoices.map(function (item) { return '<option value="' + esc(item.id) + '"' + (sDraft.provider === item.id ? ' selected' : '') + '>' + esc(optionLabel(item)) + '</option>'; }).join('') +
+          '</select>' + fieldFoot(providerNote, 'providers', 'Provider') + '</div>' +
+        '<div class="dsh-pe-field"><label for="dsh-pe-model">模型</label><select id="dsh-pe-model" class="dsh-pe-input dsh-pe-select" data-field="model"' +
+          (!sDraft.provider || optState.models.status !== 'ready' || modelChoices.length === 0 ? ' disabled' : '') + '>' +
+          '<option value="" disabled>请选择模型</option>' +
+          modelChoices.map(function (item) { return '<option value="' + esc(item.id) + '"' + (sDraft.model === item.id ? ' selected' : '') + '>' + esc(optionLabel(item)) + '</option>'; }).join('') +
+          '</select>' + fieldFoot(modelNote, 'models', '模型') + '</div>' +
+        '<div class="dsh-pe-field dsh-pe-field--reasoning"><label for="dsh-pe-reasoning">思考等级</label><select id="dsh-pe-reasoning" class="dsh-pe-input dsh-pe-select" data-field="reasoningEffort"' +
+          (!sDraft.provider || !sDraft.model || optState.efforts.status !== 'ready' ? ' disabled' : '') + '>' +
+          reasoningChoices.map(function (item) { return '<option value="' + esc(item.id) + '"' + (sDraft.reasoningEffort === item.id ? ' selected' : '') + '>' + esc(optionLabel(item)) + '</option>'; }).join('') +
+          '</select>' + fieldFoot(effortNote, 'efforts', '思考等级') + '</div>' +
+      '</div><p class="dsh-pe-helper">思考等级影响生成深度与耗时；“模型默认”由模型自行决定。</p>' +
+      (showMissing ? '<p class="dsh-pe-settings-error" role="alert">请先选择 Provider 和模型</p>' : '') +
+      (invalidReasoning ? '<p class="dsh-pe-settings-error" role="alert">当前思考等级不受所选模型支持，请重新选择</p>' : '') + '</section>';
+    } else {
+      html += '<div class="dsh-pe-current"><span class="dsh-pe-current-icon" aria-hidden="true">' + SPARK_SVG + '</span>' +
+        '<div class="dsh-pe-current-copy"><p class="dsh-pe-current-title">自动跟随当前窗口</p>' +
+        '<p class="dsh-pe-current-desc">增强会复用当前窗口正在使用的模型。切换窗口模型后，下一次增强自动同步，无需回到这里修改。</p></div></div>';
+    }
+    html += '<div class="dsh-pe-settings-foot">' +
+      (sMessage ? '<span class="dsh-pe-status" data-tone="' + sMessage.tone + '" role="status">' + esc(sMessage.text) + '</span>' : '') +
+      '<button type="button" class="dsh-pe-save" data-save' + (sSaving ? ' disabled aria-busy="true"' : '') + '>' +
+      (sSaving ? '保存中…' : '保存设置') + '</button></div>';
+    settingsRoot.innerHTML = '<div class="dsh-pe-settings">' + html + '</div>';
+  }
+
+  function onSave() {
+    if (sSaving) return;
+    var custom = sDraft.mode === 'custom';
+    var missing = custom && (!sDraft.provider || !sDraft.model);
+    var invalidReasoning = custom && !!sDraft.reasoningEffort && optState.efforts.status === 'ready' && !optState.efforts.items.some(function (i) { return i.id === sDraft.reasoningEffort; });
+    if (missing || invalidReasoning) {
+      sValidated = true;
+      sMessage = { tone: 'error', text: missing ? '请先选择 Provider 和模型' : '当前思考等级不受所选模型支持，请重新选择' };
+      if (missing) {
+        var target = settingsRoot.querySelector(!sDraft.provider ? '#dsh-pe-provider' : '#dsh-pe-model');
+        if (target && !target.disabled) target.focus();
+      }
+      renderSettings();
+      return;
+    }
+    if (!sDirty) {
+      sMessage = { tone: 'info', text: '当前没有未保存的更改' };
+      renderSettings();
+      return;
+    }
+    sSaving = true; sMessage = null;
+    renderSettings();
+    setTimeout(function () {
+      sSaving = false;
+      activeConfig = { mode: sDraft.mode, provider: sDraft.provider, model: sDraft.model, reasoningEffort: sDraft.reasoningEffort };
+      state.route = null;
+      sDirty = false; sValidated = false;
+      sMessage = { tone: 'success', text: '已保存，下一次增强即生效' };
+      renderSettings();
+      render();
+    }, 320);
+  }
+
+  settingsRoot.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.name === 'dsh-pe-model-source') {
+      sDraft.mode = el.value; sDirty = true; sMessage = null; sValidated = false;
+      loadOptions();
+      return;
+    }
+    var field = el.getAttribute('data-field');
+    if (field === 'provider') { sDraft.provider = el.value; sDraft.model = ''; sDraft.reasoningEffort = ''; sDirty = true; sMessage = null; loadOptions(); }
+    else if (field === 'model') { sDraft.model = el.value; sDraft.reasoningEffort = ''; sDirty = true; sMessage = null; loadOptions(); }
+    else if (field === 'reasoningEffort') { sDraft.reasoningEffort = el.value; sDirty = true; sMessage = null; renderSettings(); }
+  });
+  settingsRoot.addEventListener('click', function (e) {
+    if (e.target.closest('[data-save]')) { onSave(); return; }
+    var retry = e.target.closest('[data-retry]');
+    if (retry) { loadOptions(); }
+  });
+
   // ===== 主题 / reduced-motion / 失败开关 =====
   var lightBtn = document.getElementById('theme-light');
   var darkBtn = document.getElementById('theme-dark');
@@ -624,6 +1001,7 @@
   document.getElementById('toggle-motion').addEventListener('change', function (e) {
     document.documentElement.classList.toggle('reduce-motion', e.target.checked);
   });
+  optionsFailToggle.addEventListener('change', function () { if (sDraft.mode === 'custom') loadOptions(); });
 
   // ===== 改动前对照 =====
   var oldBtn = document.getElementById('old-btn');
@@ -642,7 +1020,9 @@
     }, 1400);
   });
 
+  renderSettings();
   render();
+  renderRoute(null);
 })();
 </script>
 </body>

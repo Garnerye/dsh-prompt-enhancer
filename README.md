@@ -50,6 +50,7 @@ DeepSeek Harness（DSH）提示词增强插件：在对话输入框**模型选�
 │   ├── DETAIL.zh.md                       # 插件详情页单图（中文）
 │   ├── GUIDE.md                           # 完整功能、交互状态机与流式实现说明
 │   ├── MARKET.md                          # 插件市场投稿与合规核对清单
+│   ├── index.html                         # GitHub Pages 站点首页（产品展示与演示入口）
 │   ├── preview.webp                       # 详情预览图
 │   ├── demo/index.html                    # 可交互演示页源码
 │   └── screenshots/                       # 市场截图与交互演示动图
@@ -142,6 +143,7 @@ dsh plugin --profile desktop remove dsh-prompt-enhancer-plus
 
 ## 演示与文档
 
+- 插件 Website 首页：<https://garnerye.github.io/dsh-prompt-enhancer-plus/>（源码见 [docs/index.html](docs/index.html)）。站点由 `.github/workflows/pages.yml` 将 `docs/` 发布到 GitHub Pages，首次启用需在仓库 Settings → Pages 中将 Source 设为 GitHub Actions（或直接使用 `main` 分支的 `/docs` 目录）。
 - 可交互演示（无需安装，支持亮/暗主题、减少动态效果与失败模拟）：<https://garnerye.github.io/dsh-prompt-enhancer-plus/demo/>，源码见 [docs/demo/index.html](docs/demo/index.html)。
 - 完整功能与实现说明：[docs/GUIDE.md](docs/GUIDE.md)。
 - 插件详情单图：[docs/DETAIL.md](docs/DETAIL.md)（中文：[docs/DETAIL.zh.md](docs/DETAIL.zh.md)）。
